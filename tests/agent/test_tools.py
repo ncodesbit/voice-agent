@@ -227,19 +227,6 @@ class TestBooking:
 
         assert caught.value.kind == "conflict"
 
-    async def test_other_conflicts_pass_the_api_message_through(
-        self, tools: ReceptionistTools, backend: FakeBackend
-    ) -> None:
-        await tools.list_services()  # warm the cache so only the booking call fails
-        backend.error = ConflictError(
-            "That idempotency key was used for a different booking.",
-            code="idempotency_key_reused",
-            status_code=422,
-        )
-
-        with pytest.raises(ToolFailure, match="used for a different booking"):
-            await book(tools)
-
     async def test_api_validation_errors_are_relayed(
         self, tools: ReceptionistTools, backend: FakeBackend
     ) -> None:
@@ -327,6 +314,18 @@ class TestExistingBookings:
 
         assert backend.rescheduled == [("K7Q4MP", local(dt.date(2026, 12, 9), 13))]
         assert "on Wednesday, December 9 at 1 PM" in text
+
+    async def test_other_conflicts_pass_the_api_message_through(
+        self, tools: ReceptionistTools, backend: FakeBackend
+    ) -> None:
+        backend.error = ConflictError(
+            "This booking is cancelled.", code="booking_not_active", status_code=409
+        )
+
+        with pytest.raises(ToolFailure, match="This booking is cancelled") as caught:
+            await tools.reschedule_booking("K7Q4MP", "2026-12-09T13:00", confirmed=True)
+
+        assert caught.value.kind == "conflict"
 
     async def test_reschedule_conflict_says_the_original_is_unchanged(
         self, tools: ReceptionistTools, backend: FakeBackend

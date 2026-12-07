@@ -35,6 +35,7 @@ class Receptionist(Agent):
                 EndCallTool(
                     end_instructions="Say a brief, warm goodbye.",
                     extra_description="Use it after the caller confirms they need nothing else.",
+                    ignore_on_enter=True,  # not available while greeting
                 )
             ],
         )
