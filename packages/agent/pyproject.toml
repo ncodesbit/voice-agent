@@ -1,0 +1,18 @@
+[project]
+name = "receptionist-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "httpx>=0.29",
+    "livekit-agents[anthropic,cartesia,deepgram,silero,turn-detector]~=1.9",
+    "livekit-plugins-noise-cancellation~=0.3",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+]
+
+[tool.uv.build-backend]
+module-name = "receptionist"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"

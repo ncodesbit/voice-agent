@@ -1,0 +1,61 @@
+# Workspace root. Each deployable lives in packages/* with its own dependency set;
+# shared developer tooling and its configuration live here.
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["packages/scheduling_api/src", "packages/agent/src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "ASYNC", # async pitfalls
+    "B",     # bugbear
+    "C4",    # comprehensions
+    "DTZ",   # naive datetimes
+    "E",
+    "F",
+    "I",     # import order
+    "N",     # naming
+    "PT",    # pytest style
+    "PTH",   # pathlib
+    "RET",   # return hygiene
+    "RUF",
+    "S",     # bandit
+    "SIM",
+    "T20",   # stray prints
+    "UP",
+    "W",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"scripts/**" = ["T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["packages/scheduling_api/src", "packages/agent/src", "tests", "scripts"]
+mypy_path = ["packages/scheduling_api/src", "packages/agent/src"]
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+    "llm: talks to a real LLM; skipped unless RUN_LLM_TESTS=1 and credentials are present",
+]
