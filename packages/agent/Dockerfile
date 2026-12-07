@@ -3,7 +3,7 @@
 # The uv workspace shares one lockfile, so every member's pyproject.toml is mounted for
 # resolution, but only this package and its dependencies are installed.
 
-FROM python:3.12-slim-trixie AS build
+FROM python:3.15-slim-trixie AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11.7 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable --package receptionist-agent
 
 
-FROM python:3.12-slim-trixie
+FROM python:3.15-slim-trixie
 RUN groupadd --system app \
     && useradd --system --gid app --no-create-home --home-dir /nonexistent app
 COPY --from=build --chown=app:app /app/.venv /app/.venv
