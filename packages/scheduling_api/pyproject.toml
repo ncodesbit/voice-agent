@@ -9,7 +9,7 @@ dependencies = [
     "fastapi>=0.165",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
-    "sqlalchemy[asyncio]>=2.1",
+    "sqlalchemy[asyncio]>=2.1.9",
     "tzdata>=2026.6",
     "uvicorn>=0.55",
 ]
