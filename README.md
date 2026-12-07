@@ -1,8 +1,8 @@
 # voice-agent
 
-A real-time voice receptionist that books, finds, moves and cancels dental appointments by
-phone or browser, with Claude driving the conversation and a separate scheduling API holding
-the calendar.
+A real-time voice receptionist that books, finds, moves and cancels dental appointments in a
+LiveKit voice session, with Claude driving the conversation and a separate scheduling API
+holding the calendar. Phone calls would come in through LiveKit SIP, which is not set up here.
 
 [![CI](https://github.com/ncodesbit/voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ncodesbit/voice-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
