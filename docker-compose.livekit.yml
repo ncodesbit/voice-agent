@@ -1,0 +1,26 @@
+# Overlay: a local LiveKit server in dev mode, for running without a LiveKit Cloud project.
+# "devkey" / "secret" are LiveKit's published dev-mode defaults, not real credentials.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.livekit.yml up --build
+#
+# The agent shares the server's network namespace so that both it and a browser on
+# this machine reach the server (and its WebRTC ports) at localhost.
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    ports:
+      - "127.0.0.1:7880:7880" # signalling (WebSocket)
+      - "127.0.0.1:7881:7881" # WebRTC over TCP
+      - "127.0.0.1:7882:7882/udp" # WebRTC over UDP
+
+  agent:
+    network_mode: service:livekit
+    environment:
+      LIVEKIT_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+    depends_on:
+      livekit:
+        condition: service_started

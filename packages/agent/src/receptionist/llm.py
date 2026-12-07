@@ -19,7 +19,6 @@ import logging
 from typing import Any
 
 import anthropic
-import httpx2
 from livekit.agents import llm
 from livekit.agents.types import (
     DEFAULT_API_CONNECT_OPTIONS,
@@ -46,13 +45,10 @@ _CLIENT_MANAGED_KEY = "resolved-by-anthropic-client"
 def build_anthropic_client() -> anthropic.AsyncClient:
     """Zero-argument SDK client, so both API keys and `ant auth login` profiles work.
 
-    Retries are left to LiveKit (`conn_options`), matching the plugin's own default, and
-    the read timeout allows for thinking before the first streamed token.
+    Retries and timeouts belong to LiveKit: the plugin passes `conn_options.timeout` on
+    every request and retries per `conn_options.max_retry`, as with its own client.
     """
-    return anthropic.AsyncClient(
-        max_retries=0,
-        http_client=httpx2.AsyncClient(timeout=httpx2.Timeout(5.0, read=30.0)),
-    )
+    return anthropic.AsyncClient(max_retries=0)
 
 
 class ClaudeLLM(lk_anthropic.LLM):
@@ -104,7 +100,7 @@ def ensure_ends_with_user_turn(chat_ctx: llm.ChatContext) -> llm.ChatContext:
     """Return a context whose last conversational item is not an assistant message.
 
     Tool calls and results are fine (results go out as user-role tool_result blocks), as
-    are trailing system messages (the plugin sends mid-conversation ones as user-role
+    are trailing system messages (LiveKit sends mid-conversation ones as user-role
     instructions). Only a plain assistant message would be read as prefill.
     """
     for item in reversed(chat_ctx.items):

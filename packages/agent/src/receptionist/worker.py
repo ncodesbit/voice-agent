@@ -10,6 +10,7 @@ import datetime as dt
 import logging
 from zoneinfo import ZoneInfo
 
+from dotenv import load_dotenv
 from livekit import rtc
 from livekit.agents import (
     AgentServer,
@@ -34,6 +35,10 @@ from receptionist.speech import describe_opening_hours
 from receptionist.tools import ReceptionistTools
 
 logger = logging.getLogger(__name__)
+
+# Provider SDKs read their keys from the process environment, so a local `.env` is
+# exported here. Variables that are already set (e.g. by Docker) take precedence.
+load_dotenv()
 
 
 def prewarm(proc: JobProcess) -> None:

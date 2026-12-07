@@ -1,0 +1,35 @@
+# Scheduling API + voice agent. The agent connects to the LiveKit server in LIVEKIT_URL
+# (e.g. LiveKit Cloud) using the keys in .env. For a fully local stack, add the dev
+# server overlay:
+#   docker compose -f docker-compose.yml -f docker-compose.livekit.yml up --build
+
+services:
+  scheduling-api:
+    build:
+      context: .
+      dockerfile: packages/scheduling_api/Dockerfile
+    environment:
+      CLINIC_NAME: ${CLINIC_NAME:-Maple Street Dental}
+      CLINIC_TIMEZONE: ${CLINIC_TIMEZONE:-America/Toronto}
+      SEED_DEMO_DATA: "true"
+      LOG_FORMAT: json
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - scheduling-data:/data
+
+  agent:
+    build:
+      context: .
+      dockerfile: packages/agent/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SCHEDULING_API_URL: http://scheduling-api:8000
+    depends_on:
+      scheduling-api:
+        condition: service_healthy
+
+volumes:
+  scheduling-data:

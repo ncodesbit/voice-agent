@@ -1,0 +1,17 @@
+# Only the lockfile, workspace pyproject files and package sources are needed.
+**/__pycache__
+**/*.py[cod]
+.venv
+.git
+.github
+.mypy_cache
+.ruff_cache
+.pytest_cache
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+docs
+scripts
+tests

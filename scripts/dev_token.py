@@ -5,9 +5,10 @@ nothing else hands out tokens: paste the URL and token into a LiveKit client suc
 the Agents Playground's manual connection form. The agent joins any new room
 automatically.
 
-Reads LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET from the environment.
+Reads LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET from the environment or
+from `.env`.
 
-    uv run --env-file .env scripts/dev_token.py --room demo
+    uv run scripts/dev_token.py --room demo
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import datetime as dt
 import os
 import sys
 
+from dotenv import load_dotenv
 from livekit import api
 
 
@@ -26,6 +28,7 @@ def main() -> int:
     parser.add_argument("--identity", default="caller")
     parser.add_argument("--ttl-minutes", type=int, default=60)
     args = parser.parse_args()
+    load_dotenv()
 
     missing = [
         name for name in ("LIVEKIT_API_KEY", "LIVEKIT_API_SECRET") if not os.environ.get(name)
