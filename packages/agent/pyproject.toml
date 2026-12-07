@@ -1,14 +1,21 @@
 [project]
 name = "receptionist-agent"
 version = "0.1.0"
+description = "LiveKit voice receptionist that books appointments through the scheduling API"
+license = "MIT"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "anthropic>=1.17,<2",
     "httpx>=0.29",
-    "livekit-agents[anthropic,cartesia,deepgram,silero,turn-detector]~=1.9",
-    "livekit-plugins-noise-cancellation~=0.3",
+    "httpx2>=2.18",
+    "livekit-agents[anthropic,cartesia,deepgram,silero]~=1.9.1",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
 ]
+
+[project.optional-dependencies]
+# Krisp-based enhanced noise cancellation. Proprietary licence, LiveKit Cloud only.
+noise-cancellation = ["livekit-plugins-noise-cancellation~=0.3"]
 
 [tool.uv.build-backend]
 module-name = "receptionist"

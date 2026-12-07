@@ -1,6 +1,8 @@
 [project]
 name = "scheduling-api"
 version = "0.1.0"
+description = "Appointment scheduling API for a fictional dental clinic"
+license = "MIT"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "aiosqlite>=0.22",

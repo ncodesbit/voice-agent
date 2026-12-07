@@ -51,6 +51,11 @@ explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
+[[tool.mypy.overrides]]
+# Optional extra (proprietary, LiveKit Cloud only); not installed in CI.
+module = ["livekit.plugins.noise_cancellation"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
