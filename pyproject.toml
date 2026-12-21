@@ -6,11 +6,11 @@ members = ["packages/*"]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18",
-    "mypy>=2.4",
+    "httpx2>=2.18.1",
+    "mypy>=2.5.0",
     "pytest>=9.2",
     "pytest-asyncio>=1.5",
-    "ruff>=0.17",
+    "ruff>=0.17.8",
 ]
 
 [tool.ruff]
